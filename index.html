@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5B3DF5">
+<meta name="description" content="Descubra seu perfil e os caminhos que combinam com você depois do ensino médio: faculdade, curso técnico, trabalho ou negócio próprio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Se localiza">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Se localiza mapa profissional</title>
+<style>
+:root{
+  --bg:#F5F3FF; --card:#FFFFFF; --ink:#1A1446; --mute:#5A5683; --line:#DAD4F5;
+  --pri:#5B3DF5; --pri-ink:#FFFFFF; --lime:#C6F432; --lime-ink:#1A1446;
+  --soft:#EAE6FF; --ok:#0E7A55; --coral:#E8492A;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#110D2B; --card:#1C1642; --ink:#EEEBFF; --mute:#A9A3D4; --line:#352E6B;
+    --pri:#9D8CFF; --pri-ink:#110D2B; --soft:#2A2360; --ok:#4DD9A5; --coral:#FF8A6E;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.5; min-height:100vh;
+}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3,.hd{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;min-height:40px}
+.brand{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.brand i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);margin-left:5px}
+.brand small{display:block;font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:2px}
+.back{background:none;border:0;color:var(--mute);padding:8px 4px;font-size:15px;font-weight:600}
+
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.prog b{display:block;height:100%;background:var(--pri);border-radius:8px;transition:width .25s}
+.count{color:var(--mute);font-size:14px;margin-bottom:24px;font-weight:600}
+
+.hero h1{font-size:clamp(30px,8.4vw,42px);line-height:1.06;margin-bottom:14px}
+.hero h1 mark{background:var(--lime);color:var(--lime-ink);padding:0 .18em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p{color:var(--mute);font-size:17px;margin-bottom:18px}
+.hero .radar{opacity:.5;margin:2px auto 8px;max-width:330px}
+.steps3{display:grid;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.steps3 li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-size:15px}
+.steps3 b{color:var(--pri)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.field input{width:100%;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font-size:17px}
+.field input:focus{border-color:var(--pri);outline:none}
+
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:800;background:var(--pri);color:var(--pri-ink);text-align:center;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.lime{background:var(--lime);color:var(--lime-ink)}
+.btn + .btn{margin-top:10px}
+.small{font-size:13.5px;color:var(--mute)}
+
+.ask{font-size:14.5px;color:var(--mute);margin-bottom:8px;font-weight:600}
+.q{font-size:clamp(23px,6.4vw,29px);line-height:1.22;margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px 16px;font-size:16.5px;font-weight:600;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:var(--soft);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:11px 16px;font-size:16px;font-weight:700}
+.chip.sel{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+
+.res h1{font-size:clamp(28px,7.6vw,36px);line-height:1.08;margin-bottom:6px}
+.res .lead{color:var(--mute);margin-bottom:6px}
+.radar{width:100%;height:auto;display:block}
+.radar .ring{fill:none;stroke:var(--line);stroke-width:1}
+.radar .shape{fill:var(--pri);fill-opacity:.24;stroke:var(--pri);stroke-width:3;stroke-linejoin:round}
+.radar .dot{fill:var(--lime);stroke:var(--ink);stroke-width:2}
+.radar text{fill:var(--ink);font-size:12.5px;font-weight:600}
+.radar .val{font-weight:800;font-size:13.5px}
+.radar .nm{fill:var(--mute)}
+.radar .grow{transform-origin:190px 165px;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scale(.15);opacity:0}to{transform:scale(1);opacity:1}}
+.sec{margin-top:30px}
+.sec h2{font-size:23px;margin-bottom:10px;line-height:1.15}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.box p + p{margin-top:10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--soft);margin:0 6px 6px 0}
+.tag.ok{background:transparent;border:1.5px solid var(--ok);color:var(--ok)}
+.tag.hot{background:var(--lime);color:var(--lime-ink)}
+
+/* caminho principal */
+.path{border-radius:24px;overflow:hidden;border:2px solid var(--pri);background:var(--card)}
+.path .ph{background:var(--pri);color:var(--pri-ink);padding:18px 18px 16px}
+.path .ph .eb{display:inline-block;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:13px;padding:3px 11px;border-radius:99px;margin-bottom:10px}
+.path .ph h3{font-size:27px;line-height:1.1;margin-bottom:4px}
+.path .ph p{opacity:.92}
+.path .pb{padding:16px 18px 18px}
+.path h4,.pbody h4{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;font-size:16px;font-weight:800;margin:14px 0 6px}
+.path h4:first-child{margin-top:0}
+ul.tick{list-style:none;display:grid;gap:8px}
+ul.tick li{padding-left:26px;position:relative}
+ul.tick li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--ink)}
+.warn{margin-top:14px;background:var(--soft);border-radius:14px;padding:11px 14px;font-size:14.5px}
+details.alt{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+details.alt summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.alt summary::-webkit-details-marker{display:none}
+details.alt summary span.sub{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.pbody{padding:0 16px 16px;border-top:2px solid var(--line)}
+.more{margin-top:12px;color:var(--mute);font-size:14.5px}
+
+details.career{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
+details.career summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+details.career summary::-webkit-details-marker{display:none}
+.cn{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:18px;line-height:1.2}
+.ca{color:var(--mute);font-size:14px}
+.pc{font-weight:800;font-size:24px;color:var(--pri);text-align:right;line-height:1}
+.pc small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);margin-top:2px}
+.mbar{grid-column:1/-1;height:7px;background:var(--line);border-radius:7px;margin-top:8px;overflow:hidden}
+.mbar b{display:block;height:100%;background:var(--pri);border-radius:7px}
+.cbody{padding:0 16px 16px;border-top:2px solid var(--line)}
+.cbody .mk{margin:14px 0 4px}
+.course{padding:12px 0;border-bottom:1px solid var(--line)}
+.course:last-child{border-bottom:0;padding-bottom:0}
+.course strong{display:block;line-height:1.3}
+.course .on{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.course a{color:var(--pri);font-size:14.5px;font-weight:700}
+.others{display:flex;flex-wrap:wrap;gap:8px}
+.others span{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14.5px;font-weight:600}
+.foot{margin-top:26px;padding-top:16px;border-top:2px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;font-weight:600}
+.toast.on{opacity:1}
+
+.hint{background:var(--soft);border-radius:14px;padding:11px 14px;font-size:14.5px;margin-top:10px}
+.offline{display:none;background:var(--ink);color:var(--bg);text-align:center;font-size:13.5px;font-weight:700;padding:6px 10px}
+body.is-offline .offline{display:block}
+@media (display-mode: standalone){ .wrap{padding-top:calc(18px + env(safe-area-inset-top))} }
+@media (prefers-reduced-motion: reduce){
+  .radar .grow{animation:none}
+  .prog b,.opt{transition:none}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .top .back,.actions,.toast,.prog,.count{display:none!important}
+  details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="offline" role="status">Você está sem internet. O app continua funcionando.</div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ DADOS ============ */
+const ORDER = ["R","I","A","S","E","C"];
+const DIMS = {
+  R:{nome:"Mão na massa", desc:"Você curte colocar a mão na massa: consertar, montar, instalar e ver o resultado de verdade."},
+  I:{nome:"Analítico",    desc:"Você é curioso(a) e gosta de entender como as coisas funcionam, investigar e resolver desafios."},
+  A:{nome:"Criativo",     desc:"Você tem veia criativa e se anima quando pode criar, inventar e fazer do seu jeito."},
+  S:{nome:"Gente",        desc:"Você se importa com as pessoas: gosta de ajudar, ensinar, cuidar e trabalhar com gente."},
+  E:{nome:"Liderança",    desc:"Você tem iniciativa: curte liderar, convencer, vender e correr atrás de resultado."},
+  C:{nome:"Organizado",   desc:"Você gosta de organização e de fazer as coisas certinhas, com plano e passo a passo."}
+};
+
+const Q = {
+  R:["Mexer com ferramentas, consertar ou montar coisas (moto, bike, eletrônicos, móveis).",
+     "Trabalhar na prática, em oficina, obra ou ao ar livre, e não só sentado(a).",
+     "Ver na hora o resultado do que eu fiz com as minhas mãos."],
+  I:["Descobrir por que algo deu errado e achar a solução.",
+     "Pesquisar e entender como as coisas funcionam: ciência, tecnologia, corpo humano.",
+     "Resolver desafios de lógica, números ou programação."],
+  A:["Desenhar, editar vídeos, escrever, fazer música ou criar conteúdo.",
+     "Ter liberdade para criar e fazer do meu jeito.",
+     "Deixar lugares, roupas, imagens ou ideias mais bonitos e diferentes."],
+  S:["Ajudar quem está com problema ou precisando de apoio.",
+     "Explicar uma coisa para um colega e ver que ele aprendeu.",
+     "Trabalhar com gente o dia todo: atender, cuidar, conversar."],
+  E:["Liderar um grupo ou organizar um evento ou projeto.",
+     "Vender, negociar ou convencer as pessoas de uma ideia.",
+     "Ter meu próprio negócio e ganhar de acordo com o que eu produzir."],
+  C:["Organizar planilhas, arquivos, agenda ou dinheiro.",
+     "Seguir um passo a passo e fazer tudo certinho.",
+     "Ter uma rotina previsível, sabendo o que fazer em cada dia."]
+};
+
+const LIKERT = [[1,"Nada a ver"],[2,"Pouco a ver"],[3,"Mais ou menos"],[4,"Bastante a ver"],[5,"Tudo a ver comigo"]];
+
+const SUBJ = [["mat","Matemática"],["por","Português e redação"],["cie","Ciências (Bio, Química, Física)"],["hum","Humanas (História, Geografia, Sociologia)"],["art","Artes"],["edf","Educação física"],["ing","Inglês"],["inf","Informática"]];
+const SUBJ_NOME = Object.fromEntries(SUBJ);
+
+const CTX = [
+  {k:"serie", t:"Em que etapa você está?",
+   o:[["1","1º ano do ensino médio"],["2","2º ano"],["3","3º ano"],["4","Já terminei o ensino médio"]]},
+  {k:"vibe", t:"O que você quer para depois do ensino médio?",
+   o:[["w","Começar a trabalhar logo"],["b","Estudar e trabalhar ao mesmo tempo"],["e","Focar nos estudos (faculdade ou técnico)"],["x","Ainda não sei"]]},
+  {k:"grana", t:"E o dinheiro para estudar?",
+   o:[["g","Preciso de opções gratuitas ou com bolsa"],["m","Posso pagar uma mensalidade acessível"],["x","Não é um problema"]]},
+  {k:"enem", t:"Como você se sente com provas e com o ENEM?",
+   o:[["c","Confiante"],["m","Mais ou menos"],["n","Preciso melhorar bastante"]]},
+  {k:"mudar", t:"Você toparia estudar ou trabalhar em outra cidade?",
+   o:[["s","Sim"],["t","Talvez, se valer a pena"],["n","Prefiro ficar onde moro"]]}
+];
+
+const MERCADO = {5:"Muito aquecido",4:"Aquecido",3:"Estável",2:"Concorrido"};
+const NIVEL = {r:"Curso rápido",t:"Técnico ou tecnólogo",s:"Faculdade"};
+const GRAT  = {2:"Gratuito",1:"Pode ter vaga gratuita"};
+
+/* w = letras em ordem de peso | d = demanda 2-5 | r = remoto 0-2 | mt = matérias que ajudam
+   c = [nome, onde, nível r/t/s, gratuidade 0/1/2] */
+const CAREERS = [
+ {n:"Manutenção industrial e mecatrônica",a:"Indústria",w:"RIC",d:4,r:0,mt:["mat","cie"],
+  m:"Indústrias seguem com dificuldade para achar técnicos de manutenção, automação e mecatrônica.",
+  c:[["Mecânica de manutenção, hidráulica e pneumática","SENAI","r",1],["Técnico em Mecatrônica ou Eletromecânica","SENAI ou Instituto Federal","t",1],["Engenharia Mecânica ou Mecatrônica","Universidade ou Instituto Federal","s",1]]},
+ {n:"Veículos elétricos e diagnóstico automotivo",a:"Automotivo",w:"RIC",d:4,r:0,mt:["cie","mat","inf"],
+  m:"A frota de elétricos e híbridos cresce e ainda faltam profissionais para diagnóstico e manutenção.",
+  c:[["Eletromobilidade: veículos elétricos e híbridos","SENAI","r",1],["Eletrônica e diagnóstico automotivo","SENAI ou escolas técnicas","r",0],["Técnico em Eletrotécnica ou Eletrônica","SENAI ou Instituto Federal","t",1]]},
+ {n:"Eletricista e energia solar",a:"Energia",w:"RCI",d:5,r:0,mt:["mat","cie"],
+  m:"A energia solar segue em expansão e a manutenção elétrica tem demanda constante.",
+  c:[["Instalador de sistemas fotovoltaicos","SENAI ou SENAC","r",1],["NR-10: segurança em instalações elétricas","SENAI ou centros credenciados","r",0],["Técnico em Eletrotécnica","SENAI ou Instituto Federal","t",1],["Engenharia Elétrica","Universidade ou Instituto Federal","s",1]]},
+ {n:"Soldagem e inspeção",a:"Indústria e naval",w:"RCI",d:4,r:0,mt:["mat"],
+  m:"Soldador qualificado e inspetor de soldagem seguem em falta em indústria pesada, óleo e gás e construção.",
+  c:[["Soldador (eletrodo revestido, MIG/MAG, TIG)","SENAI","r",1],["Inspetor de soldagem","SENAI ou FBTS","t",0],["Técnico em Mecânica","SENAI ou Instituto Federal","t",1]]},
+ {n:"Segurança do trabalho",a:"Indústria e construção",w:"CSR",d:4,r:1,mt:["cie","por"],
+  m:"Normas e fiscalização mantêm a procura por técnicos e auxiliares de segurança do trabalho.",
+  c:[["NRs essenciais (NR-35, NR-33, NR-10)","SENAI, SENAC ou centros credenciados","r",0],["Técnico em Segurança do Trabalho","SENAI, SENAC ou Instituto Federal","t",1],["Engenharia de Segurança do Trabalho (pós)","Universidades","s",0]]},
+ {n:"Desenvolvimento de software",a:"Tecnologia",w:"ICA",d:4,r:2,mt:["mat","inf","ing"],
+  m:"Há vagas em empresas de todos os setores, mas o nível júnior é disputado: portfólio e inglês fazem diferença.",
+  c:[["Lógica de programação e Python","Fundação Bradesco ou Alura","r",2],["Técnico em Desenvolvimento de Sistemas","Escolas técnicas e Institutos Federais","t",1],["Análise e Desenvolvimento de Sistemas ou Ciência da Computação","Faculdades e Institutos Federais","s",1]]},
+ {n:"Análise de dados",a:"Tecnologia e negócios",w:"ICC",d:5,r:2,mt:["mat","inf"],
+  m:"Empresas precisam transformar dados em decisão, e Excel, SQL e Power BI aparecem em muitas vagas.",
+  c:[["Excel e Power BI","SENAC, Fundação Bradesco ou plataformas online","r",1],["SQL e Python para dados","Coursera, Alura ou similares","r",0],["Ciência de Dados, Estatística ou Sistemas de Informação","Universidades","s",1]]},
+ {n:"Cibersegurança",a:"Tecnologia",w:"ICR",d:5,r:2,mt:["inf","mat","ing"],
+  m:"Vazamentos de dados e a LGPD aumentam a procura por profissionais de segurança da informação.",
+  c:[["Fundamentos de redes e segurança","Cisco Networking Academy","r",2],["Técnico em Redes ou Informática","Escolas técnicas e Institutos Federais","t",1],["Segurança da Informação (tecnólogo)","Faculdades","s",0]]},
+ {n:"Suporte técnico e redes",a:"Tecnologia",w:"RIC",d:4,r:1,mt:["inf"],
+  m:"Toda empresa precisa de suporte, infraestrutura e redes, e é uma boa porta de entrada em TI.",
+  c:[["Manutenção de computadores e suporte em TI","SENAI, SENAC ou Fundação Bradesco","r",1],["Técnico em Informática ou Redes","Escolas técnicas e Institutos Federais","t",1],["Redes de Computadores (tecnólogo)","Faculdades","s",0]]},
+ {n:"Inteligência artificial aplicada",a:"Tecnologia e todos os setores",w:"ICE",d:5,r:2,mt:["mat","inf","ing"],
+  m:"Saber usar IA para automatizar tarefas virou diferencial em quase todas as áreas.",
+  c:[["Fundamentos de IA e IA generativa no trabalho","Coursera, Google ou plataformas gratuitas","r",2],["Automação de processos (RPA, no-code)","Alura ou plataformas online","r",0],["Ciência da Computação ou Inteligência Artificial","Universidades","s",1]]},
+ {n:"Games, animação e design 3D",a:"Tecnologia e criação",w:"AIC",d:3,r:2,mt:["art","inf","mat"],
+  m:"O mercado de jogos e animação cresce, mas é competitivo: portfólio e projetos próprios pesam muito.",
+  c:[["Introdução a game design e Unity","Alura ou cursos online","r",0],["Técnico em Desenvolvimento de Jogos Digitais","Escolas técnicas","t",0],["Jogos Digitais (tecnólogo)","Faculdades","s",0]]},
+ {n:"Design de produto digital (UX/UI)",a:"Tecnologia e design",w:"AIE",d:4,r:2,mt:["art","inf"],
+  m:"Produtos digitais pedem designers que entendam o usuário, e o portfólio pesa mais que o diploma.",
+  c:[["Fundamentos de UX e UI","Alura, Coursera ou similares","r",0],["Design Gráfico ou Design Digital","SENAC e faculdades","t",0],["Design (graduação)","Universidades","s",1]]},
+ {n:"Marketing digital e performance",a:"Comunicação e negócios",w:"EAC",d:4,r:2,mt:["por","art","inf"],
+  m:"Pequenos e grandes negócios disputam atenção online, o que mantém a demanda por tráfego pago, conteúdo e análise.",
+  c:[["Google Ads, Analytics e certificações do Google","Google Skillshop","r",2],["Marketing digital","SENAC ou Sebrae","r",1],["Marketing (tecnólogo)","Faculdades","s",0]]},
+ {n:"Criação de conteúdo e audiovisual",a:"Comunicação",w:"AEI",d:3,r:2,mt:["art","por"],
+  m:"Vídeo curto, podcast e conteúdo para marcas geram trabalho, mas a renda varia muito.",
+  c:[["Edição de vídeo e fotografia","SENAC ou cursos online","r",0],["Produção audiovisual","SENAC e faculdades","t",0],["Comunicação Social","Universidades","s",1]]},
+ {n:"Vendas e e-commerce",a:"Comércio",w:"ESC",d:4,r:1,mt:["por","mat"],
+  m:"O varejo online segue crescendo, e quem negocia bem e domina canais digitais ganha espaço.",
+  c:[["Vendas e negociação","SENAC","r",1],["Como vender pela internet","Sebrae","r",2],["Gestão Comercial","Faculdades","s",0]]},
+ {n:"Empreendedorismo e pequenos negócios",a:"Negócios",w:"ECS",d:4,r:1,mt:["mat","por"],
+  m:"Milhões de microempreendedores precisam de gestão, finanças e vendas para sobreviver e crescer.",
+  c:[["Cursos de gestão, finanças e vendas","Sebrae","r",2],["Gestão Empresarial","Faculdades e Institutos Federais","s",1],["Administração","Universidades","s",1]]},
+ {n:"Rotinas administrativas e financeiro",a:"Administração",w:"CES",d:3,r:1,mt:["mat","por"],
+  m:"A procura é estável, mas a automação reduz tarefas repetitivas: Excel avançado e sistemas de gestão ajudam a se destacar.",
+  c:[["Assistente administrativo","SENAC","r",1],["Excel avançado","Fundação Bradesco ou plataformas online","r",1],["Técnico em Administração","Escolas técnicas","t",1]]},
+ {n:"Contabilidade e departamento pessoal",a:"Administração",w:"CIE",d:3,r:1,mt:["mat"],
+  m:"Escritórios contábeis e empresas precisam de quem entenda de impostos, folha de pagamento e obrigações.",
+  c:[["Departamento pessoal e rotinas fiscais","SENAC ou cursos online","r",0],["Técnico em Contabilidade","Escolas técnicas","t",1],["Ciências Contábeis","Universidades","s",1]]},
+ {n:"Concursos e carreira pública",a:"Setor público",w:"CIE",d:3,r:0,mt:["por","mat","hum"],
+  m:"As vagas são estáveis, mas muito disputadas: quem se prepara cedo e estuda com constância leva vantagem.",
+  c:[["Cursos de preparação e noções de serviço público","Escola Virtual de Governo (EV.G) e cursinhos","r",2],["Técnico em Administração","Institutos Federais e escolas técnicas","t",1],["Administração, Direito ou Gestão Pública","Universidades","s",1]]},
+ {n:"Direito e carreira jurídica",a:"Justiça e advocacia",w:"ECI",d:2,r:1,mt:["por","hum"],
+  m:"É uma área muito concorrida, com bastante formado por ano: o diferencial vem de especialização e experiência.",
+  c:[["Noções de Direito e rotinas jurídicas","Cursos livres e plataformas online","r",1],["Técnico em Serviços Jurídicos","Escolas técnicas","t",1],["Direito","Universidades","s",1]]},
+ {n:"Logística e cadeia de suprimentos",a:"Logística",w:"CER",d:4,r:1,mt:["mat"],
+  m:"O comércio eletrônico impulsiona armazéns, transporte e entregas, e a área tem vagas em quase todas as regiões.",
+  c:[["Operações logísticas e almoxarifado","SENAI, SENAC ou SENAT","r",1],["Técnico em Logística","SENAI, SENAT ou escolas técnicas","t",1],["Logística (tecnólogo)","Faculdades","s",0]]},
+ {n:"Transporte e operação de máquinas",a:"Transporte",w:"RCE",d:4,r:0,mt:["mat"],
+  m:"Transporte de cargas, empilhadeiras e máquinas pesadas têm demanda constante, principalmente no agro e na logística.",
+  c:[["Operador de empilhadeira","SENAI, SENAT ou centros credenciados","r",0],["Transporte de cargas e MOPP","SENAT","r",1],["Operação de máquinas pesadas","SENAI ou SENAT","r",1]]},
+ {n:"Construção civil e reformas",a:"Construção",w:"RCE",d:4,r:0,mt:["mat"],
+  m:"Obras, reformas e acabamento mantêm a procura por profissionais qualificados e por quem gerencia obras pequenas.",
+  c:[["Instalações prediais e acabamento","SENAI","r",1],["Técnico em Edificações","SENAI ou Instituto Federal","t",1],["Engenharia Civil","Universidades","s",1]]},
+ {n:"Arquitetura e design de interiores",a:"Construção e design",w:"AIR",d:3,r:1,mt:["art","mat"],
+  m:"Projetos residenciais e reformas sustentam a área, e o portfólio e a rede de contatos ajudam a conquistar clientes.",
+  c:[["AutoCAD e modelagem 3D básica","SENAI ou cursos online","r",0],["Técnico em Edificações ou Design de Interiores","SENAI, SENAC ou Institutos Federais","t",1],["Arquitetura e Urbanismo","Universidades","s",1]]},
+ {n:"Engenharia e projetos industriais",a:"Engenharia",w:"IRC",d:4,r:1,mt:["mat","cie"],
+  m:"Projetos de automação, energia e processos exigem engenheiros e projetistas.",
+  c:[["AutoCAD, SolidWorks e projeto","SENAI ou cursos online","r",0],["Técnico em Automação Industrial","SENAI ou Instituto Federal","t",1],["Engenharia Mecânica, Elétrica ou de Produção","Universidades","s",1]]},
+ {n:"Agronegócio e agrotecnologia",a:"Agro",w:"RIE",d:5,r:0,mt:["cie","mat"],
+  m:"O agro emprega muito e incorpora drones, sensores e agricultura de precisão, o que cria vagas técnicas.",
+  c:[["Cursos rurais e operação de máquinas agrícolas","SENAR","r",2],["Técnico em Agropecuária","Institutos Federais","t",1],["Agronomia ou Agronegócio","Universidades","s",1]]},
+ {n:"Meio ambiente e sustentabilidade",a:"Ambiental",w:"ISR",d:3,r:1,mt:["cie","hum"],
+  m:"Exigências ambientais e metas de sustentabilidade abrem espaço em consultorias, indústria e saneamento.",
+  c:[["Gestão de resíduos e licenciamento","Cursos livres e SENAI","r",0],["Técnico em Meio Ambiente","Escolas técnicas","t",1],["Gestão Ambiental","Faculdades","s",1]]},
+ {n:"Enfermagem e saúde técnica",a:"Saúde",w:"SRC",d:5,r:0,mt:["cie"],
+  m:"A população envelhece e a saúde pública e privada seguem contratando técnicos e enfermeiros.",
+  c:[["Primeiros socorros e atendimento pré-hospitalar","Cursos livres","r",0],["Técnico em Enfermagem","Escolas técnicas e Institutos Federais","t",1],["Enfermagem","Universidades","s",1]]},
+ {n:"Fisioterapia, nutrição, odontologia e outras saúdes",a:"Saúde",w:"SIR",d:4,r:0,mt:["cie","mat"],
+  m:"A procura por saúde cresce com o envelhecimento e o cuidado com o bem-estar, mas os cursos são concorridos.",
+  c:[["Técnico em Saúde Bucal ou em Nutrição e Dietética","Escolas técnicas","t",1],["Fisioterapia, Nutrição ou Odontologia","Universidades","s",1],["Primeiros socorros","Cursos livres","r",0]]},
+ {n:"Cuidador de idosos e home care",a:"Saúde",w:"SRC",d:5,r:0,mt:["cie","hum"],
+  m:"O envelhecimento da população eleva a procura por cuidadores, em casa e em instituições.",
+  c:[["Cuidador de idosos","SENAC e cursos livres","r",1],["Primeiros socorros","Cursos livres","r",0],["Técnico em Enfermagem","Escolas técnicas","t",1]]},
+ {n:"Laboratório, farmácia e análises clínicas",a:"Saúde",w:"ICS",d:3,r:0,mt:["cie","mat"],
+  m:"Laboratórios e farmácias contratam técnicos de forma estável, com vagas concentradas em cidades maiores.",
+  c:[["Auxiliar de laboratório ou de farmácia","SENAC e cursos livres","r",0],["Técnico em Análises Clínicas ou Farmácia","Escolas técnicas","t",1],["Farmácia ou Biomedicina","Universidades","s",1]]},
+ {n:"Educação e instrução profissional",a:"Educação",w:"SIA",d:3,r:1,mt:["hum","por"],
+  m:"Escolas, cursos técnicos e treinamentos corporativos precisam de quem saiba ensinar na prática.",
+  c:[["Formação de instrutor e didática","SENAI ou SENAC","r",1],["Cursos de aulas online (EAD)","Plataformas online","r",0],["Licenciatura ou Pedagogia","Universidades","s",1]]},
+ {n:"Psicologia e gestão de pessoas",a:"Pessoas e saúde mental",w:"SIE",d:3,r:1,mt:["hum","cie","por"],
+  m:"A saúde mental ganhou espaço em empresas e clínicas, e áreas de RH buscam quem lide bem com pessoas.",
+  c:[["Comunicação e relações interpessoais","Fundação Bradesco ou plataformas online","r",2],["Gestão de Recursos Humanos","Faculdades","s",0],["Psicologia","Universidades","s",1]]},
+ {n:"Atendimento e sucesso do cliente",a:"Serviços",w:"SCE",d:3,r:2,mt:["por"],
+  m:"Empresas de serviços, bancos e tecnologia contratam atendimento e relacionamento, em parte de forma remota.",
+  c:[["Atendimento ao cliente","SENAC","r",1],["Customer Success e relacionamento","Plataformas online","r",0],["Gestão Comercial ou de Serviços","Faculdades","s",0]]},
+ {n:"Esporte, educação física e personal trainer",a:"Esporte e bem-estar",w:"SRE",d:3,r:0,mt:["edf","cie"],
+  m:"Academias, treinos personalizados e esporte escolar geram trabalho, com muita gente atuando por conta própria.",
+  c:[["Instrutor de musculação e primeiros socorros","Cursos livres","r",0],["Técnico em Esporte ou Condicionamento","Escolas técnicas","t",0],["Educação Física","Universidades","s",1]]},
+ {n:"Gastronomia e alimentação",a:"Alimentação",w:"ARE",d:3,r:0,mt:["cie","art"],
+  m:"Delivery, confeitaria e cozinha profissional geram trabalho e abrem caminho para empreender.",
+  c:[["Cozinha profissional e confeitaria","SENAC","r",1],["Gestão de pequeno negócio de alimentação","Sebrae","r",2],["Gastronomia","Faculdades","s",0]]},
+ {n:"Beleza, estética e bem-estar",a:"Serviços",w:"ASE",d:4,r:0,mt:["art","cie"],
+  m:"Barbearia, estética e cuidados pessoais têm demanda alta e muita gente atua por conta própria.",
+  c:[["Cabeleireiro, barbeiro ou maquiagem","SENAC ou escolas especializadas","r",1],["Técnico em Estética","Escolas técnicas","t",0],["Gestão de salão e vendas","Sebrae","r",2]]}
+];
+
+const PATHS = {
+  fac:{emoji:"🎓", nome:"Faculdade", curto:"Graduação em universidade pública ou particular, de 3 a 6 anos.",
+    como:["Faça o ENEM: a nota abre portas no Sisu (vagas em universidades públicas), no ProUni (bolsas em faculdades particulares) e no Fies (financiamento).",
+          "O ProUni exige média mínima de 450 pontos no ENEM, redação diferente de zero e limite de renda por pessoa da família (1,5 salário mínimo para bolsa integral e 3 para bolsa de 50%). Confira o edital de cada ano.",
+          "Pesquise a nota de corte do curso nos anos anteriores para saber a distância até a vaga.",
+          "Cursos noturnos e EAD ajudam a conciliar estudo e trabalho."],
+    atencao:"A nota do ENEM feita como treineiro não vale para o ProUni, e as vagas públicas costumam exigir nota alta."},
+  tec:{emoji:"🛠️", nome:"Curso técnico", curto:"Formação de 1 a 2 anos que já entrega uma profissão no final.",
+    como:["Procure Institutos Federais, escolas técnicas estaduais (como Faetec e ETEC), SENAI e SENAC. O ingresso costuma ser por processo seletivo com prazo curto.",
+          "No 1º ou 2º ano, dá para fazer o técnico junto com o ensino médio (integrado ou concomitante), quando a escola oferece.",
+          "Quem já terminou o ensino médio pode fazer o técnico subsequente, só com a parte técnica.",
+          "O técnico também pode ser o primeiro passo para a faculdade depois."],
+    atencao:"Algumas vagas são concorridas e o prazo de inscrição é curto: fique de olho nos editais."},
+  rap:{emoji:"⚡", nome:"Curso rápido + trabalho", curto:"Qualificação de poucos meses para entrar logo no mercado.",
+    como:["Cursos de iniciação profissional do SENAI, SENAC, SENAR, SENAT e Sebrae. Também há cursos online gratuitos, como os da Fundação Bradesco, Cisco e Google.",
+          "Escolha um curso ligado à área que mais combinou com você e teste na prática.",
+          "Depois, dá para seguir para o técnico ou a faculdade aproveitando o que aprendeu."],
+    atencao:"Veja se o certificado é reconhecido e se a área contrata na sua região."},
+  apr:{emoji:"💼", nome:"Jovem Aprendiz", curto:"Primeiro emprego com carteira assinada, salário e curso de formação.",
+    como:["De 14 a 24 anos incompletos, o contrato de aprendizagem dura até 2 anos e junta trabalho com curso de formação.",
+          "Quem ainda não terminou o ensino médio precisa estar matriculado e frequentando a escola.",
+          "Procure vagas em instituições formadoras como SENAI, SENAC, CIEE e IEL e nos programas de empresas."],
+    atencao:"O contrato é temporário, mas dá renda, experiência e contatos, e pode abrir portas na empresa."},
+  emp:{emoji:"🚀", nome:"Empreender", curto:"Ter o próprio negócio, mesmo que pequeno, junto com os estudos.",
+    como:["Comece pequeno: venda um produto ou serviço que você já sabe fazer.",
+          "O Sebrae tem cursos online gratuitos de empreendedorismo e gestão.",
+          "Para abrir MEI é preciso ter 18 anos, ou 16 e 17 anos se você for emancipado(a)."],
+    atencao:"No começo a renda é incerta: aprender a vender e a controlar o dinheiro é essencial."}
+};
+const PATH_LVL = {fac:"s", tec:"t", rap:"r", apr:"r", emp:"r"};
+
+const SERIE_PASSOS = {
+  "1":["Explore sem pressa: teste 2 ou 3 áreas com mini-cursos gratuitos e conversas.","Repare de quais matérias e atividades da escola você mais gosta.","Veja se a sua escola ou a rede técnica da sua cidade oferece técnico junto com o ensino médio."],
+  "2":["Fique com as 2 áreas que mais combinaram e pesquise de perto: o dia a dia, o que se estuda e como entrar.","Faça simulados do ENEM para saber o seu ponto de partida.","Pesquise técnicos e cursos que aceitam alunos ainda no ensino médio."],
+  "3":["Veja o calendário do ENEM e as inscrições de técnicos, Sisu e ProUni: os prazos são curtos.","Monte um plano A e um plano B, por exemplo faculdade e técnico.","Pergunte na escola sobre isenção da taxa de inscrição do ENEM, quando houver."],
+  "4":["Veja o próximo ENEM e os processos seletivos que estão abertos.","Pesquise técnicos subsequentes e vagas de Jovem Aprendiz (até 24 anos incompletos).","Se for trabalhar agora, escolha um curso rápido na área que mais combinou com você."]
+};
+
+const TESTE = [
+  "Converse com 2 pessoas que trabalham na área (parente, vizinho, professor ou alguém que você acompanha na internet).",
+  "Faça um mini-curso gratuito de 10 a 20 horas na área e veja se você curte de verdade.",
+  "Vá a feiras de profissões e aos dias de portas abertas de faculdades e escolas técnicas.",
+  "Assista a vídeos de “um dia na vida” de quem trabalha na profissão, com o lado bom e o chato."
+];
+
+/* ============ ESTADO ============ */
+const quiz = [];
+for (let i = 0; i < 3; i++) ORDER.forEach(d => quiz.push({type:"q", d, t:Q[d][i]}));
+const steps = [...quiz, {type:"subj"}, ...CTX.map(c => ({type:"ctx", ...c}))];
+const ans = new Array(steps.length).fill(null);
+let cur = -1;
+let nome = "";
+
+const app = document.getElementById("app");
+
+/* ===== progresso salvo neste aparelho ===== */
+const KEY = "se-localiza:v1";
+function save() {
+  if (cur < 0) return;
+  try { localStorage.setItem(KEY, JSON.stringify({ans, cur, nome})); } catch (e) {}
+}
+function load() {
+  try {
+    const j = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (j && Array.isArray(j.ans) && j.ans.length === steps.length && Number.isInteger(j.cur) && j.cur >= 1) return j;
+  } catch (e) {}
+  return null;
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+let saved = load();
+
+/* ===== instalação ===== */
+let deferredPrompt = null;
+const isStandalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============ RADAR ============ */
+function radar(p, opts = {}) {
+  const cx = 190, cy = 165, R = 100, L = 130;
+  const ang = i => (-90 + i * 60) * Math.PI / 180;
+  const pt = (i, v) => [cx + R * v / 100 * Math.cos(ang(i)), cy + R * v / 100 * Math.sin(ang(i))];
+  const fmt = a => a.map(n => n.toFixed(1)).join(",");
+  const rings = [25, 50, 75, 100].map(v =>
+    `<polygon class="ring" points="${ORDER.map((_, i) => fmt(pt(i, v))).join(" ")}"/>`).join("");
+  const axes = ORDER.map((_, i) => {
+    const [x, y] = pt(i, 100);
+    return `<line class="ring" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+  }).join("");
+  const pts = ORDER.map((d, i) => pt(i, Math.max(p[d], 6)));
+  const dots = pts.map(([x, y]) => `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`).join("");
+  const labels = ORDER.map((d, i) => {
+    const x = cx + L * Math.cos(ang(i)), y = cy + L * Math.sin(ang(i));
+    const c = Math.cos(ang(i));
+    const anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
+    const val = opts.sample ? "" : `<text class="val" x="${x.toFixed(1)}" y="${(y + 14).toFixed(1)}" text-anchor="${anchor}">${p[d]}</text>`;
+    return `<text class="nm" x="${x.toFixed(1)}" y="${(y - 1).toFixed(1)}" text-anchor="${anchor}">${DIMS[d].nome}</text>${val}`;
+  }).join("");
+  const desc = ORDER.map(d => `${DIMS[d].nome} ${p[d]} de 100`).join(", ");
+  return `<svg class="radar" viewBox="0 0 380 330" role="img" aria-label="Mapa de perfil: ${desc}">
+    ${rings}${axes}
+    <g class="${opts.sample ? "" : "grow"}">
+      <polygon class="shape" points="${pts.map(fmt).join(" ")}"/>${dots}
+    </g>${labels}</svg>`;
+}
+
+/* ============ PONTUAÇÃO ============ */
+function compute() {
+  const raw = {R:0, I:0, A:0, S:0, E:0, C:0};
+  steps.forEach((s, i) => { if (s.type === "q") raw[s.d] += ans[i]; });
+  const pct = {};
+  ORDER.forEach(d => pct[d] = Math.round((raw[d] - 3) / 12 * 100));
+
+  const ctx = {};
+  let subj = [];
+  steps.forEach((s, i) => {
+    if (s.type === "ctx") ctx[s.k] = ans[i];
+    if (s.type === "subj") subj = ans[i] || [];
+  });
+
+  const u = ORDER.map(d => pct[d]);
+  const mean = u.reduce((a, b) => a + b, 0) / 6;
+  const uc = u.map(x => x - mean);
+  const un = Math.hypot(...uc);
+
+  const ranked = CAREERS.map(c => {
+    const wv = ORDER.map(d => { const i = c.w.indexOf(d); return i < 0 ? 0 : 3 - i; });
+    const wm = wv.reduce((a, b) => a + b, 0) / 6;
+    const vc = wv.map(x => x - wm);
+    const vn = Math.hypot(...vc);
+    const r = un > 0 && vn > 0 ? uc.reduce((a, x, i) => a + x * vc[i], 0) / (un * vn) : 0;
+    const rel = (r + 1) / 2 * 100;
+    const wsum = wv.reduce((a, b) => a + b, 0);
+    const abs = wv.reduce((a, w, i) => a + w * u[i], 0) / wsum;
+    const casam = c.mt.filter(m => subj.includes(m));
+    const bonus = Math.min(9, casam.length * 3);
+    const afin = Math.min(99, Math.round(0.7 * rel + 0.3 * abs) + bonus);
+    let adj = 0;
+    if (ctx.mudar === "n" && c.r === 2) adj += 3;
+    const total = 0.7 * afin + 0.3 * (c.d * 20) + adj;
+    return {...c, afin, total, casam};
+  }).sort((a, b) => b.total - a.total);
+
+  const ordem = ORDER.slice().sort((a, b) => pct[b] - pct[a]);
+  const equilibrado = Math.max(...u) - Math.min(...u) <= 12;
+  return {pct, ctx, subj, ranked, ordem, equilibrado};
+}
+
+function pathRank(pct, ctx, ranked) {
+  const lv = l => {
+    const a = ranked.slice(0, 8).filter(c => c.c.some(k => k[2] === l));
+    return a.length ? a.reduce((s, c) => s + c.afin, 0) / a.length : 40;
+  };
+  const sc = {
+    fac: .3 * lv("s"), tec: .3 * lv("t"), rap: .3 * lv("r"),
+    apr: 8 + .15 * ((pct.C + pct.S + pct.E) / 3),
+    emp: .25 * pct.E + .05 * pct.A
+  };
+  const add = o => Object.keys(o).forEach(k => sc[k] += o[k]);
+  add({
+    w:{apr:30,rap:25,tec:10,fac:-10,emp:10},
+    b:{apr:20,tec:25,rap:15,fac:10,emp:5},
+    e:{fac:30,tec:20,rap:0,apr:-10,emp:-5},
+    x:{}
+  }[ctx.vibe]);
+  add({g:{tec:10,fac:5,apr:5,rap:0,emp:-5}, m:{}, x:{fac:5,emp:3}}[ctx.grana]);
+  add({c:{fac:10}, m:{}, n:{fac:-8,tec:4,rap:4}}[ctx.enem]);
+  add({s:{fac:5,tec:3}, t:{}, n:{fac:-3}}[ctx.mudar]);
+  return Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
+}
+
+function reasons(k, ctx, pct, ranked) {
+  const r = [];
+  if (ctx.vibe === "w" && ["apr","rap","emp"].includes(k)) r.push("Você quer começar a trabalhar logo, e este caminho leva ao mercado mais rápido.");
+  if (ctx.vibe === "b" && ["tec","apr","rap","fac"].includes(k)) r.push("Você quer conciliar estudo e trabalho, e este caminho permite isso.");
+  if (ctx.vibe === "e" && ["fac","tec"].includes(k)) r.push("Você quer focar nos estudos antes de trabalhar em tempo integral.");
+  if (ctx.grana === "g" && ["fac","tec","apr","rap"].includes(k)) r.push("Há opções gratuitas, com bolsa ou com salário nesse caminho.");
+  const lvl = {fac:"s", tec:"t", rap:"r"}[k];
+  if (lvl && ranked.slice(0, 5).filter(c => c.c.some(x => x[2] === lvl)).length >= 3)
+    r.push("A maioria das áreas que mais combinam com você tem formação nesse nível.");
+  if (k === "emp" && pct.E >= 60) r.push("O seu lado de liderança e iniciativa é forte.");
+  if (k === "apr" && (pct.C + pct.S + pct.E) / 3 >= 55) r.push("Seu perfil combina com ambientes de empresa, atendimento e organização.");
+  if (k === "fac" && ctx.enem === "c") r.push("Você se sente confiante com provas, o que ajuda no ENEM.");
+  if (!r.length) r.push("É um caminho que combina com o conjunto das suas respostas.");
+  return r.slice(0, 3);
+}
+
+function orderCourses(c, ctx, caminho) {
+  const pref = {w:{r:3,t:1,s:0}, b:{t:3,r:2,s:1}, e:{s:3,t:2,r:0}, x:{r:1,t:1,s:1}}[ctx.vibe];
+  return c.c.map(([nomeC, onde, nivel, g]) => {
+    let s = pref[nivel];
+    if (ctx.grana === "g" && g >= 1) s += 2;
+    if (nivel === PATH_LVL[caminho]) s += 2;
+    return {nome:nomeC, onde, nivel, g, s};
+  }).sort((a, b) => b.s - a.s);
+}
+
+/* ============ TELAS ============ */
+function header(showBack) {
+  return `<div class="top"><div class="brand">Se localiza<i></i><small>mapa profissional</small></div>${showBack ? `<button class="back" data-act="back">Voltar</button>` : ""}</div>`;
+}
+
+function viewIntro() {
+  const sample = {R:78, I:64, A:30, S:42, E:55, C:48};
+  app.innerHTML = `${header(false)}
+  <div class="hero">
+    <h1>Terminando o ensino médio e <mark>sem saber o que fazer</mark> depois?</h1>
+    <p>Responda ${steps.length} perguntas rápidas, em uns 5 minutos, e descubra quais caminhos combinam mais com você: faculdade, curso técnico, trabalho ou negócio próprio.</p>
+    <div class="field"><label for="nome">Como posso te chamar? (opcional)</label><input id="nome" type="text" maxlength="30" autocomplete="given-name" value="${esc(nome)}" placeholder="Seu nome ou apelido"></div>
+    ${saved ? `<button class="btn lime" data-act="resume" style="margin-bottom:10px">${saved.cur >= steps.length ? "Ver meu último resultado" : "Continuar de onde parei"}</button>` : ""}
+    <button class="btn ${saved ? "alt" : ""}" data-act="start">${saved ? "Começar de novo" : "Bora descobrir"}</button>
+    ${!isStandalone && deferredPrompt ? `<button class="btn alt" data-act="install">Instalar o app no celular</button>` : ""}
+    ${!isStandalone && !deferredPrompt && isIOS ? `<p class="hint">No iPhone: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b> para instalar.</p>` : ""}
+    <p class="small" style="margin:14px 0 22px">Não existe resposta certa ou errada. O resultado é um ponto de partida, não uma sentença. Suas respostas ficam só neste aparelho.</p>
+    <ul class="steps3">
+      <li><b>1.</b> O que você curte fazer</li>
+      <li><b>2.</b> Como está a sua situação hoje</li>
+      <li><b>3.</b> Seu mapa, seus caminhos e cursos em alta no Brasil</li>
+    </ul>
+    ${radar(sample, {sample:true})}
+  </div>`;
+}
+
+function viewStep() {
+  const s = steps[cur];
+  const total = steps.length;
+  const pctDone = Math.round(cur / total * 100);
+  let body;
+  if (s.type === "q") {
+    body = `<p class="ask">Isso tem a ver com você?</p>
+      <h2 class="q">${s.t}</h2>
+      <div class="opts">${LIKERT.map(([v, l]) =>
+        `<button class="opt ${ans[cur] === v ? "sel" : ""}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  } else if (s.type === "subj") {
+    const sel = ans[cur] || [];
+    body = `<p class="ask">Quase lá: agora a escola</p>
+      <h2 class="q">De quais matérias você mais gosta?</h2>
+      <p class="small" style="margin:-10px 0 16px">Escolha quantas quiser.</p>
+      <div class="chips">${SUBJ.map(([v, l]) =>
+        `<button class="chip ${sel.includes(v) ? "sel" : ""}" data-m="${v}" aria-pressed="${sel.includes(v)}">${l}</button>`).join("")}</div>
+      <button class="btn" data-act="next">Continuar</button>`;
+  } else {
+    body = `<p class="ask">Para sugerir caminhos que cabem na sua realidade</p>
+      <h2 class="q">${s.t}</h2>
+      <div class="opts">${s.o.map(([v, l]) =>
+        `<button class="opt ${ans[cur] === v ? "sel" : ""}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  }
+  app.innerHTML = `${header(true)}
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${cur}"><b style="width:${pctDone}%"></b></div>
+    <div class="count">${cur + 1} de ${total}</div>
+    ${body}`;
+}
+
+function pathBody(k, ctx, pct, ranked, withSerie) {
+  const P = PATHS[k];
+  const porque = reasons(k, ctx, pct, ranked).map(t => `<li>${t}</li>`).join("");
+  const como = P.como.map(t => `<li>${t}</li>`).join("");
+  const agora = withSerie ? `<h4>Por onde começar agora</h4><ul class="tick">${SERIE_PASSOS[ctx.serie].map(t => `<li>${t}</li>`).join("")}</ul>` : "";
+  return `<h4>Por que combina com você</h4><ul class="tick">${porque}</ul>
+    <h4>Como entrar nesse caminho</h4><ul class="tick">${como}</ul>
+    ${agora}
+    <div class="warn"><b>Atenção:</b> ${P.atencao}</div>`;
+}
+
+function viewResult() {
+  const {pct, ctx, ranked, ordem, equilibrado} = compute();
+  const caminhos = pathRank(pct, ctx, ranked);
+  const k1 = caminhos[0];
+  const a = ordem[0], b = ordem[1];
+  const best = ranked.slice(0, 5).sort((x, y) => y.afin - x.afin);
+  const near = ranked.slice(5, 9);
+  const n = nome.trim();
+
+  const alt = caminhos.slice(1, 3).map(k => `
+    <details class="alt">
+      <summary><span>${PATHS[k].emoji} ${PATHS[k].nome}<span class="sub">${PATHS[k].curto}</span></span></summary>
+      <div class="pbody">${pathBody(k, ctx, pct, ranked, false)}</div>
+    </details>`).join("");
+  const resto = caminhos.slice(3).map(k => `${PATHS[k].emoji} ${PATHS[k].nome}`).join(" · ");
+
+  const cards = best.map((c, idx) => {
+    const cs = orderCourses(c, ctx, k1).map((k, i) => `
+      <div class="course">
+        <strong>${k.nome}</strong>
+        <div class="on">${k.onde}</div>
+        ${i === 0 ? `<span class="tag hot">Bom primeiro passo</span>` : ""}<span class="tag">${NIVEL[k.nivel]}</span>${k.g ? `<span class="tag ok">${GRAT[k.g]}</span>` : ""}
+        <div><a href="https://www.google.com/search?q=${encodeURIComponent("curso " + k.nome + " " + k.onde)}" target="_blank" rel="noopener">Buscar este curso</a></div>
+      </div>`).join("");
+    const casam = c.casam.length ? `<span class="tag ok">Combina com: ${c.casam.map(m => SUBJ_NOME[m]).join(", ")}</span>` : "";
+    return `<details class="career" ${idx === 0 ? "open" : ""}>
+      <summary>
+        <span class="cn">${c.n}</span>
+        <span class="pc">${c.afin}%<small>afinidade</small></span>
+        <span class="ca">${c.a}</span>
+        <span></span>
+        <span class="mbar"><b style="width:${c.afin}%"></b></span>
+      </summary>
+      <div class="cbody">
+        <div class="mk"><span class="tag ${c.d >= 5 ? "hot" : ""}">Mercado: ${MERCADO[c.d]}</span><span class="tag">${c.r === 2 ? "Aceita trabalho remoto" : c.r === 0 ? "Trabalho presencial" : "Remoto em parte"}</span>${casam}</div>
+        <p>${c.m}</p>
+        <h3 style="font-size:16px;margin:14px 0 2px">Cursos para começar</h3>
+        ${cs}
+      </div>
+    </details>`;
+  }).join("");
+
+  app.innerHTML = `${header(false)}
+  <div class="res">
+    <h1>${n ? `Seu mapa, ${esc(n)}` : "Seu mapa profissional"}</h1>
+    <p class="lead">Quanto cada tendência de perfil aparece nas suas respostas, de 0 a 100.</p>
+    ${radar(pct)}
+    <div class="box" style="margin-top:6px">
+      ${equilibrado
+        ? `<p><b>Perfil equilibrado.</b> Suas respostas ficaram parecidas em todas as tendências, então não há um traço dominante. É normal nessa fase! As sugestões abaixo seguem mais a sua situação e a demanda do mercado. Para um resultado mais definido, refaça o teste escolhendo com mais clareza o que combina e o que não combina com você.</p>`
+        : `<p><b>${DIMS[a].nome} + ${DIMS[b].nome}.</b> ${DIMS[a].desc}</p><p>${DIMS[b].desc}</p>`}
+    </div>
+
+    <div class="sec">
+      <h2>Seu caminho mais provável depois do ensino médio</h2>
+      <div class="path">
+        <div class="ph"><span class="eb">Mais combina com você</span><h3>${PATHS[k1].emoji} ${PATHS[k1].nome}</h3><p>${PATHS[k1].curto}</p></div>
+        <div class="pb">${pathBody(k1, ctx, pct, ranked, true)}</div>
+      </div>
+      <p class="small" style="margin-top:14px">Também combinam, e dá para juntar caminhos (por exemplo, técnico e Jovem Aprendiz):</p>
+      ${alt}
+      ${resto ? `<p class="more">Outros caminhos: ${resto}</p>` : ""}
+    </div>
+
+    <div class="sec">
+      <h2>Áreas com mais afinidade e mercado em alta</h2>
+      <p class="small" style="margin-bottom:12px">Combinam o seu perfil, as matérias de que você gosta e a demanda no Brasil hoje. Estão em ordem de afinidade.</p>
+      ${cards}
+    </div>
+
+    ${near.length ? `<div class="sec"><h2>Também vale explorar</h2><div class="others">${near.map(c => `<span>${c.n}</span>`).join("")}</div></div>` : ""}
+
+    <div class="sec">
+      <h2>Antes de decidir, teste na prática</h2>
+      <div class="box"><ul class="tick">${TESTE.map(t => `<li>${t}</li>`).join("")}</ul></div>
+      <p class="small" style="margin-top:12px">Mostre o resultado para a família ou para um professor e converse sobre ele. Mudar de ideia no meio do caminho é normal.</p>
+    </div>
+
+    <div class="sec actions">
+      <button class="btn lime" data-act="copy">Copiar resumo</button>
+      <button class="btn alt" data-act="print">Imprimir ou salvar em PDF</button>
+      <button class="btn alt" data-act="redo">Refazer o teste</button>
+    </div>
+
+    <p class="small foot">O teste usa o modelo RIASEC, de John Holland, muito usado em orientação vocacional. Ele ajuda a explorar caminhos e não decide por você. Regras de programas como ProUni, Sisu e Jovem Aprendiz e os dados de mercado mudam com o tempo: confira o edital, o site oficial e a instituição antes de se inscrever.</p>
+  </div>`;
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  if (cur < 0) viewIntro();
+  else if (cur >= steps.length) viewResult();
+  else viewStep();
+  save();
+}
+
+/* ============ AÇÕES ============ */
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  setTimeout(() => t.classList.remove("on"), 1800);
+}
+
+function summary() {
+  const {pct, ctx, ranked} = compute();
+  const k1 = pathRank(pct, ctx, ranked)[0];
+  const perfil = ORDER.map(d => `${DIMS[d].nome} ${pct[d]}`).join(" | ");
+  const areas = ranked.slice(0, 5).sort((x, y) => y.afin - x.afin).map((c, i) => `${i + 1}. ${c.n} (${c.afin}% de afinidade, mercado ${MERCADO[c.d].toLowerCase()})`).join("\n");
+  return `Meu mapa profissional (Se localiza)${nome.trim() ? " - " + nome.trim() : ""}\nPerfil: ${perfil}\nCaminho que mais combina: ${PATHS[k1].nome}\n\nÁreas com mais afinidade:\n${areas}`;
+}
+
+function copyText(txt) {
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Resumo copiado"); } catch (e) { toast("Não foi possível copiar"); }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast("Resumo copiado"), fallback);
+  } else fallback();
+}
+
+app.addEventListener("input", e => {
+  if (e.target && e.target.id === "nome") nome = e.target.value;
+});
+
+app.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (chip && cur >= 0 && cur < steps.length) {
+    const v = chip.dataset.m;
+    const sel = ans[cur] || [];
+    ans[cur] = sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v];
+    chip.classList.toggle("sel");
+    chip.setAttribute("aria-pressed", chip.classList.contains("sel"));
+    save();
+    return;
+  }
+  const opt = e.target.closest(".opt");
+  if (opt && cur >= 0 && cur < steps.length) {
+    const s = steps[cur];
+    ans[cur] = s.type === "q" ? Number(opt.dataset.v) : opt.dataset.v;
+    app.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o === opt));
+    setTimeout(() => { cur++; render(); window.scrollTo(0, 0); }, 170);
+    return;
+  }
+  const act = e.target.closest("[data-act]");
+  if (!act) return;
+  switch (act.dataset.act) {
+    case "start": {
+      const inp = document.getElementById("nome");
+      nome = inp ? inp.value : "";
+      ans.fill(null); saved = null;
+      cur = 0; render(); break;
+    }
+    case "resume":
+      if (saved) { saved.ans.forEach((v, i) => ans[i] = v); nome = saved.nome || nome; cur = saved.cur; saved = null; render(); window.scrollTo(0, 0); }
+      break;
+    case "install":
+      if (deferredPrompt) {
+        const dp = deferredPrompt; deferredPrompt = null;
+        dp.prompt();
+        dp.userChoice.finally(() => { if (cur < 0) render(); });
+      }
+      break;
+    case "next":
+      if (!ans[cur]) ans[cur] = [];
+      cur++; render(); window.scrollTo(0, 0); break;
+    case "back": cur = Math.max(-1, cur - 1); render(); break;
+    case "copy": copyText(summary()); break;
+    case "print":
+      app.querySelectorAll("details").forEach(d => d.open = true);
+      window.print(); break;
+    case "redo":
+      ans.fill(null); clearSaved(); saved = null; cur = -1; render(); window.scrollTo(0, 0); break;
+  }
+});
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (cur < 0) render();
+});
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  toast("App instalado");
+  if (cur < 0) render();
+});
+function atualizaRede() { document.body.classList.toggle("is-offline", navigator.onLine === false); }
+window.addEventListener("online", atualizaRede);
+window.addEventListener("offline", atualizaRede);
+atualizaRede();
+
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+render();
+</script>
+</body>
+</html>

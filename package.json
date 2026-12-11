@@ -1,0 +1,9 @@
+{
+  "name": "se-localiza-pwa",
+  "version": "1.0.0",
+  "description": "Se localiza mapa profissional: PWA de orientação para jovens do ensino médio",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "license": "MIT",
+  "dependencies": { "express": "^4.19.2" }
+}
